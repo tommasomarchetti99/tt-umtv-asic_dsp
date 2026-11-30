@@ -15,6 +15,7 @@ Digital ASIC on Sky130 (Tiny Tapeout 1×1 tile) for automated electrical testing
 | **[`docs/UMTV_ASIC_synthesis_output_v1.xlsx`](UMTV_ASIC_synthesis_output_v1.xlsx)** | contains more data on the core version at different processing corner (especially for `ss` and `ff`). |
 | **[`src/`](src/)** | verilog RTL modules and Tiny Tapeout top-level wrapper. |
 | **[`tb/`](tb/)** | every verilog module has a dedicated testbench to evaluate every function |
+| **[`5B2_final.zip`](5B2_final.zip)** | Final submission archive with the design to be evaluated; contains all GDS-relevant files for tapeout of the improved 82.55% (~85%) utilization version. |
 
 ## Branches
 
