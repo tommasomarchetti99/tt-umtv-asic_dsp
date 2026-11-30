@@ -1,42 +1,22 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# UMTV ASIC (`tt_um_tommasomarchetti99_umtv_asic`)
 
-# Tiny Tapeout Verilog Project Template
+Digital ASIC on Sky130 (Tiny Tapeout 1×1 tile) for automated electrical testing of oxide semiconductor memories.
 
-- [Read the documentation for project](docs/info.md)
+> [!IMPORTANT]
+> **Start here:** For practical and essential information regarding how the ASIC operates, how to configure each mode, and how to test it, refer to **[`docs/info.md`](docs/info.md)**.
 
-## What is Tiny Tapeout?
+## Repository Overview
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+| File / Folder | Description |
+| :--- | :--- |
+| **[`docs/info.md`](docs/info.md)** | **Primary guide:** Practical documentation covering ASIC operation, SPI configuration, external hardware setup, and test procedures. |
+| **[`info.yaml`](info.yaml)** | Tiny Tapeout project configuration, RTL source file list, pinout. |
+| **[`5B2_logbook.pdf`](5B2_logbook.pdf)** | design logbook with architecture figures, diagrams, and data tables. Updated to include both ASIC versions (core 37.56% vs. upgraded 82.55% utilization). |
+| **[`docs/UMTV_ASIC_synthesis_output_v1.xlsx`](UMTV_ASIC_synthesis_output_v1.xlsx)** | contains more data on the core version at different processing corner (especially for `ss` and `ff`). |
+| **[`src/`](src/)** | Verilog RTL modules and Tiny Tapeout top-level wrapper. |
+| **[`tb/`](tb/)** | Every verilog module has a dedicated testbench to evaluate every function |
 
-To learn more and get started, visit https://tinytapeout.com.
+## Branches
 
-## Set up your Verilog project
-
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
-
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+* **`main`**: Final upgraded ASIC implementation (`82.55%` core utilization, with DSP coprocessor, UART TX, and DSM).
+* **`v1-core-35pct`**: Archived baseline implementation (`37.56%` core utilization, core IV sweep and retention functionalities only).
