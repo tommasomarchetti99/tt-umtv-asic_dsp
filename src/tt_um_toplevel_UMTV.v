@@ -13,12 +13,13 @@ module tt_um_tommasomarchetti99_umtv_asic (
     input  wire       rst_n     // System rst (active low)
 );
 
-    // Bidirectional pins config 
+    // Bidirectional pins config
+    // 5/8 used as outputs. 
     // Setting uio_oe to 1 to force pad into output mode.
-    assign uio_oe = 8'b1111_1111; 
+    assign uio_oe = 8'b0001_1111; 
 
-    // unused output tied to avoid floating
-    assign uio_out[6] = 1'b0;
+    // unused outputs tied to avoid floating
+    assign uio_out[7:5] = 3'b000;
 
     // ASIC core
     toplevel_UMTV asic_core (
@@ -37,11 +38,9 @@ module tt_um_tommasomarchetti99_umtv_asic (
         .dac_trig_out(uo_out[6]),   
         .adc_trig_out(uo_out[7]),   
 
-        // OUTPUT MAP B: Bidirectional Overflow 
+        // OUTPUT MAP B: Overflow 
         .address_out(uio_out[3:0]), // Uses uio_out[0] through uio_out[3]
-        .enable_slow_out(uio_out[4]),
-        .uart_pin_out(uio_out[5]),  // New DSP UART Serial Out
-        .pdm_pin_out(uio_out[7])    // New DSM PDM Bitstream Out
+        .enable_slow_out(uio_out[4])
     );
 
 endmodule

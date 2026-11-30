@@ -19,8 +19,6 @@ module toplevel_UMTV (
     output wire        dac_trig_out,     // To NEOS test DAC (masked)
     output wire        adc_trig_out,     // To external ADC (masked)
     output wire        enable_slow_out,  // To start external long-term timer
-    output wire        pdm_pin_out,      // DSM PDM bitstream out
-    output wire        uart_pin_out,     // DSP UART serial out
 
     // Status output
     output wire [5:0]  status_out
@@ -42,13 +40,11 @@ module toplevel_UMTV (
     wire [15:0] data_word_16b;
     wire        WE;
 
-    // Hold register to datapath & FSM
-    wire        parity_bit; 
+    // Hold tegister to datapath & FSM
+    wire        parity_bit; // floating, used internally by hold_register logic
     wire [1:0]  mode;
     wire [3:0]  address;
     wire [8:0]  pulse_width;
-    wire [7:0]  dsm_target_voltage;
-    wire [9:0]  dsp_batch_size;
     wire        parity_error;
 
     // timers to/from FSM
@@ -61,21 +57,10 @@ module toplevel_UMTV (
     wire        sync_adc_done;
     wire        sync_slow_trig;
 
-    // FSM to Datapath
+    // FSM to output router
     wire [3:0]  current_state;
     wire        dac_trig;
     wire        adc_trig;
-    wire        dsm_enable;
-    wire        dsp_measuring;
-    wire        uart_start;
-    
-    // Datapath back to FSM
-    wire        batch_complete;
-    wire        uart_busy;
-    
-    // Internal streams to Output Router
-    wire        pdm_internal;
-    wire        uart_internal;
 
     // =========================================================================
     // Module Instantiations
@@ -118,8 +103,6 @@ module toplevel_UMTV (
         .mode(mode),
         .address(address),
         .pulse_width(pulse_width),
-        .dsm_target_voltage(dsm_target_voltage),
-        .dsp_batch_size(dsp_batch_size),
         .parity_error(parity_error)
     );
 
@@ -146,25 +129,6 @@ module toplevel_UMTV (
         .sync_adc_done(sync_adc_done),
         .sync_slow_trig(sync_slow_trig)
     );
-    
-    delta_sigma_modulator u_dsm (
-        .ASIC_clk(ASIC_clk),
-        .rst_n(rst_n),
-        .dsm_enable(dsm_enable),
-        .target_voltage(dsm_target_voltage),
-        .pdm_out(pdm_internal)
-    );
-    
-    retention_dsp u_dsp (
-        .ASIC_clk(ASIC_clk),
-        .rst_n(rst_n),
-        .dsp_measuring(dsp_measuring),
-        .batch_size(dsp_batch_size),
-        .uart_start(uart_start),
-        .batch_complete(batch_complete),
-        .uart_busy(uart_busy),
-        .uart_tx_out(uart_internal)
-    );
 
     fsm u_fsm (
         .ASIC_clk(ASIC_clk),
@@ -176,17 +140,12 @@ module toplevel_UMTV (
         .fast_trig(fast_trig),
         .slow_trig(sync_slow_trig),
         .adc_done(sync_adc_done),
-        .batch_complete(batch_complete),
-        .uart_busy(uart_busy),
         .enable_fixed(enable_fixed),
         .enable_fast(enable_fast),
-        .enable_slow(enable_slow_out), 
+        .enable_slow(enable_slow_out), // Routed directly to top-level output
         .current_state(current_state),
         .dac_trig(dac_trig),
-        .adc_trig(adc_trig),
-        .dsm_enable(dsm_enable),
-        .dsp_measuring(dsp_measuring),
-        .uart_start(uart_start)
+        .adc_trig(adc_trig)
     );
 
     output_router u_output_router (
@@ -197,14 +156,10 @@ module toplevel_UMTV (
         .current_state(current_state),
         .dac_trig(dac_trig),
         .adc_trig(adc_trig),
-        .pdm_out(pdm_internal),
-        .uart_tx_out(uart_internal),
         .status_out(status_out),
         .address_out(address_out),
         .dac_trig_out(dac_trig_out),
-        .adc_trig_out(adc_trig_out),
-        .pdm_pin_out(pdm_pin_out),
-        .uart_pin_out(uart_pin_out)
+        .adc_trig_out(adc_trig_out)
     );
 
 endmodule

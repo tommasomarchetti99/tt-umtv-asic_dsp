@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps            // base unit of time / precision
 
 module cdc (
-    input  wire ASIC_clk,      // System clock (50 MHz) = 2ns time period
+    input  wire ASIC_clk,      // System clock (50 MHz)
     input  wire rst_n,         // Asynchronous active-low reset
     
     // Raw inputs directly from Tiny Tapeout physical pins

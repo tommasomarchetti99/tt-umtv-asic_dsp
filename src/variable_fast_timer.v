@@ -5,7 +5,7 @@ module variable_fast_timer (
     input  wire       rst_n,         // Asynchronous active-low reset
     
     // Input from  Hold Register
-    input  wire [8:0] pulse_width,   // Target value (0 to 511) -> 20ns to 10.22um
+    input  wire [8:0] pulse_width,   // Target value (0 to 511)
     
     // Handshake with FSM
     input  wire       enable_fast,   // HIGH to start the timer
